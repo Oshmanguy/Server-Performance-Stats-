@@ -23,9 +23,9 @@ TOP_MEM=$(top -bn1 -o %MEM | awk 'NR==8, NR==12 {print NR-7, $12}')
 #print out the data to terminal
 echo "-------------CURRENT STATS-------------"
 printf "CPU Usage: %s\n" $TOTAL_CPU%
-printf "Free RAM: %sGiB\n" $AVAILABLE_MEM
+printf "Free RAM: %s GiB\n" $AVAILABLE_MEM
 printf "RAM Usage: %s%%\n" $MEM_PERCENT
-printf "%d/%dGb %.2f%%\n\n" $USED_DISK $TOTAL_DISK $TOTAL_DISK_PERCENT
+printf "%d/%d GiB (%.2f%%)\n\n" $USED_DISK $TOTAL_DISK $TOTAL_DISK_PERCENT
 printf "The Top 5 CPU Processes:\n"
 echo "$TOP_CPU"
 printf "\nThe Top 5 Memory Processes:\n"
