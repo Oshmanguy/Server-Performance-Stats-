@@ -1,5 +1,24 @@
 #!/bin/bash
 
+#for switching colours back to no colour
+NO_COLOUR="\033[0m"
+
+changeColour() {
+  #remove decimal on current val
+  local current_val=${1%.*}
+
+  if [ "$current_val" -le 49 ]; then
+    #no colour
+    printf "\033[0m"
+  elif [ "$current_val" -lt 85 ]; then
+    #yellow
+    printf "\033[1;33m"
+  else
+    #red
+    printf "\033[0;31m"
+  fi
+}
+
 #get total CPU usage
 #100 - idle usage = current % usage
 TOTAL_CPU=$(top -bn2 -d 1 | grep "Cpu" | tail -n 1 | awk '{print 100 - $8}')
@@ -22,7 +41,7 @@ TOP_MEM=$(top -bn1 -o %MEM | awk 'NR==8, NR==12 {print NR-7, $12}')
 
 #print out the data to terminal
 echo "-------------CURRENT STATS-------------"
-printf "CPU Usage: %s\n" $TOTAL_CPU%
+printf "CPU Usage: %b%s%%%b\n" "$(changeColour $TOTAL_CPU)" "$TOTAL_CPU" "$NO_COLOUR"
 printf "Free RAM: %s GiB\n" $AVAILABLE_MEM
 printf "RAM Usage: %s%%\n" $MEM_PERCENT
 printf "%d/%d GiB (%.2f%%)\n\n" $USED_DISK $TOTAL_DISK $TOTAL_DISK_PERCENT
