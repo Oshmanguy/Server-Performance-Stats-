@@ -17,9 +17,15 @@ TOTAL_DISK_PERRCENT=$(df -P -B1G / | awk 'NR==2 {print $5}' | tr -d '%')
 #top 5 CPU Processes
 TOP_CPU=$(top -bn1 -o %CPU | awk 'NR==8,NR==12 {print NR-7, $12}')
 
+#top 5 Memory Processes
+TOP_MEM=$(top -bn1 -o %MEM | awk 'NR==8, NR==12 {print NR-7, $12}')
+
+#print out the data to terminal
 echo "CPU Usage: $TOTAL_CPU%"
 echo "Free RAM: ${AVILIABLE_MEM}Gb"
 echo "RAM Usage: $MEM_PERCENT%"
 printf "%d/%dGb %.2f%%\n\n" $USED_DISK $TOTAL_DISK_USEAGE $TOTAL_DISK_PERRCENT
 printf "The Top 5 CPU Processes:\n"
 echo "$TOP_CPU"
+printf "\nThe Top 5 Memory Processes:\n"
+echo "$TOP_MEM"
