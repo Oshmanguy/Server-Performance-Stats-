@@ -25,6 +25,9 @@ OS_VERSION=$(cat /etc/os-release | awk -F= '{print $2}' | head -n 2 | tr -d '"' 
 #get uptime
 UPTIME=$(uptime -p | sed 's/up//g')
 
+#get number of logged in users
+LOGGED_IN=$(w -h | wc -l)
+
 #get total CPU usage
 #100 - idle usage = current % usage
 TOTAL_CPU=$(top -bn2 -d 1 | grep "Cpu" | tail -n 1 | awk '{print 100 - $8}')
@@ -49,6 +52,7 @@ TOP_MEM=$(top -bn1 -o %MEM | awk 'NR==8, NR==12 {print NR-7, $12}')
 echo "-------------CURRENT STATS-------------"
 printf "OS Version: %s\n" "$OS_VERSION"
 printf "Uptime:%s\n" "$UPTIME"
+printf "Number of Logged in Users: %s\n\n" "$LOGGED_IN"
 printf "CPU Usage: %b%s%%%b\n" "$(changeColour $TOTAL_CPU)" "$TOTAL_CPU" "$NO_COLOUR"
 printf "Free RAM: %s MB\n" $AVAILABLE_MEM
 printf "RAM Usage: %b%s%%%b\n" "$(changeColour $MEM_PERCENT)" "$MEM_PERCENT" "$NO_COLOUR"
